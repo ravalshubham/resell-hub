@@ -92,9 +92,18 @@ def logout(request):
 
 
 @api_view(['GET'])
-@permission_classes([IsAuthenticated])
+@permission_classes([AllowAny])
 def me(request):
+	"""Return the current user's public profile if authenticated.
+
+	For unauthenticated requests we return HTTP 200 with null body so
+	single-page apps can call this endpoint without receiving a 403.
+	"""
 	user = request.user
+	if not user or not user.is_authenticated:
+		# Return null / empty so frontends can treat this as "not logged in"
+		return Response(None)
+
 	profile = None
 	try:
 		profile = user.profile

@@ -46,7 +46,6 @@ INSTALLED_APPS += [
     'channels',
     'accounts',
     'products',
-    'chat',
 ]
 
 MIDDLEWARE = [
@@ -156,6 +155,7 @@ CORS_ALLOWED_ORIGINS = [
     'http://127.0.0.1:3003',
     'http://localhost:3007',
     'http://127.0.0.1:3007',
+    'http://localhost:3009',
     'http://localhost:3004',
     'http://localhost:3005',
     'http://localhost:3006',
@@ -171,6 +171,7 @@ CSRF_TRUSTED_ORIGINS = [
     'http://127.0.0.1:3003',
     'http://localhost:3007',
     'http://127.0.0.1:3007',
+    'http://localhost:3009',
     'http://localhost:3004',
     'http://localhost:3005',
     'http://localhost:3006',
